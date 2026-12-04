@@ -21,7 +21,7 @@ Let $`i`$ denote an address and $`z`$ the bit-oracle response. The reversible ca
 
 A candidate test sends a definite address through the same oracle, with the response initialized in $`|0\rangle`$. The response then holds the exact bit $`f(i)`$. Bank dephasing acts on the address alone, so a verification call costs one query and succeeds with certainty on the correct candidate.
 
-On a known search set $`S`$ of size $`m`$, let $`|s_S\rangle`$ denote its uniform state. With a single mark in $`S`$, the clean steps stay in the plane spanned by the marked address and the uniform state on the other addresses. Writing $`\theta=\arcsin(1/\sqrt m)`$ gives
+On a known search set $`S`$ of size $`m\ge2`$, let $`|s_S\rangle`$ denote its uniform state. With a single mark in $`S`$, the clean steps stay in the plane spanned by the marked address and the uniform state on the other addresses. Writing $`\theta=\arcsin(1/\sqrt m)`$ gives
 
 ```math
 \Pr(\text{sample the mark after }r\text{ clean iterations})
@@ -40,7 +40,7 @@ The general algorithm also has a regime in which it is worth searching several b
 
 ## From clean progress to weighted histories
 
-In the clean lower bound, a query can move the marked run away from the null run only through the component at the marked address. Squared address amplitudes in the null run sum to at most one over all possible marks. The square-root lower bound follows from this per-call limit and the final separation needed to report a verified answer.
+In the clean lower bound, a query can move the marked run away from the null run only through the component at the marked address. Squared address amplitudes in the null run sum to at most one over all possible marks. The square-root lower bound follows from this per-call limit and the final separation between null and marked probabilities of reporting absence.
 
 The noisy proof follows the same two-input comparison, retaining a mathematical copy of each bank measurement outcome. It reduces the amplitude of a marked-input history by a fixed factor whenever that history records a measurement of the bank containing the mark. The reduced marked state is a proof device. Per call, damping supplies a negative squared-norm term that absorbs the query's cross term in the marked bank. The complementary cost comes from the null state's weight on that bank.
 

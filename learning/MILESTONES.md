@@ -95,9 +95,9 @@ The [Childs bridge](CHILDS_BRIDGE.md) gives the relevant sections of Andrew M. C
 
 **Prerequisites.** [M01](#m01-the-search-promise), [M03](#m03-the-reversible-bit-oracle), [M06](#m06-the-grover-plane).
 
-**Conceptual connection.** Verification supplies zero false positives and also makes the null and marked output events quantitatively separate in the converse.
+**Conceptual connection.** Exact verification gives the constructed algorithm zero false positives on the empty input.
 
-**Canonical sources.** [Search model](../science/model.md) · [Search algorithm](../science/upper-bound.md) · [Progress proof](../science/lower-bound.md).
+**Canonical sources.** [Search model](../science/model.md) · [Search algorithm](../science/upper-bound.md).
 
 ### M08 The classical benchmark
 
@@ -247,13 +247,13 @@ The [Childs bridge](CHILDS_BRIDGE.md) gives the relevant sections of Andrew M. C
 
 ### M20 Observed outputs under damping
 
-**Central question.** Why does the verified output still force a constant terminal distance?
+**Central question.** How does bounded error force a constant terminal distance?
 
-**Understanding target.** Compare marked rejection probabilities before and after history damping. Project the two purifications onto rejection and use the difference in their resulting norms.
+**Understanding target.** Project both purifications onto the reported absence outcome. The projected null norm is at least $`\sqrt{1-\epsilon}`$, and the projected damped marked norm is at most $`\sqrt\epsilon`$. Use their difference to bound the full distance.
 
-**Prerequisites.** [M07](#m07-verification-and-the-absence-output), [M18](#m18-the-null-reference-with-hidden-copies), [M19](#m19-damping-histories-for-the-marked-bank).
+**Prerequisites.** [M01](#m01-the-search-promise), [M18](#m18-the-null-reference-with-hidden-copies), [M19](#m19-damping-histories-for-the-marked-bank).
 
-**Conceptual connection.** Verification makes the null run reject with certainty. Damping can only reduce the marked rejection weight because the inaccessible histories are orthogonal.
+**Conceptual connection.** Bounded error gives the terminal probability separation. Orthogonal inaccessible histories ensure that damping can only reduce the marked weight on the reported absence outcome.
 
 **Canonical sources.** [Progress proof](../science/lower-bound.md).
 
