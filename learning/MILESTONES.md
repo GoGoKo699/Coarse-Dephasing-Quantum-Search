@@ -155,7 +155,7 @@ The [Childs bridge](CHILDS_BRIDGE.md) gives the relevant sections of Andrew M. C
 
 **Prerequisites.** [M01](#m01-the-search-promise), [M02](#m02-charged-queries-and-free-control), [M07](#m07-verification-and-the-absence-output), [M09](#m09-address-weights-in-the-clean-comparison), [M11](#m11-bank-dephasing-as-a-channel).
 
-**Conceptual connection.** The output-record convention connects a construction that uses no records to a converse that admits the full classical record.
+**Conceptual connection.** The output-record convention connects a construction that uses no records to a converse that admits the full classical record. In the renewal extension, initial age and event flags form an exogenous record, and bank outcomes form a separate input-dependent record.
 
 **Canonical sources.** [Search model](../science/model.md) · [Progress proof](../science/lower-bound.md).
 
@@ -241,7 +241,7 @@ The [Childs bridge](CHILDS_BRIDGE.md) gives the relevant sections of Andrew M. C
 
 **Prerequisites.** [M10](#m10-bank-projectors), [M18](#m18-the-null-reference-with-hidden-copies).
 
-**Conceptual connection.** Bank-specific damping is an analysis device that retains the noise branches needed to absorb the marked-query cross term.
+**Conceptual connection.** Bank-specific damping is an analysis device that retains the noise branches needed to absorb the marked-query cross term. With renewal timing the damping factor can depend on the current age, which the prefix of clock outcomes determines.
 
 **Canonical sources.** [Progress proof](../science/lower-bound.md).
 
@@ -289,7 +289,7 @@ The [Childs bridge](CHILDS_BRIDGE.md) gives the relevant sections of Andrew M. C
 
 **Prerequisites.** [M09](#m09-address-weights-in-the-clean-comparison), [M10](#m10-bank-projectors), [M20](#m20-observed-outputs-under-damping), [M22](#m22-a-negative-term-from-the-measured-branch).
 
-**Conceptual connection.** The bank-size dependence comes from balancing sensitivity to the marked address against the cost of changing its entire bank history.
+**Conceptual connection.** The bank-size dependence comes from balancing sensitivity to the marked address against the cost of changing its entire bank history. For the renewal theorem, average this per-call bound using the stationary age law and compare it with the clean bound at low-risk ages. [Renewal bank proof](../science/renewal-bank-search.md#adaptive-lower-bound)
 
 **Canonical sources.** [Progress proof](../science/lower-bound.md).
 
@@ -373,6 +373,6 @@ The [Childs bridge](CHILDS_BRIDGE.md) gives the relevant sections of Andrew M. C
 
 **Prerequisites.** [M12](#m12-recorded-noise-and-the-full-search-model), [M17](#m17-the-complete-search-schedule), [M25](#m25-matching-bounds-for-an-arbitrary-partition), [M26](#m26-reading-the-limiting-cases), [M28](#m28-equal-fidelity-and-different-search-exponents), [M29](#m29-circuit-overhead-and-access-assumptions).
 
-**Conceptual connection.** The partition identifies which coherence survives, the rate identifies how long to rely on coherence between banks, and the lower bound certifies the combined cost.
+**Conceptual connection.** The partition identifies which coherence survives, the rate identifies how long to rely on coherence between banks, and the lower bound certifies the combined cost. Reconstruct how the stationary clock and bank sizes set the pooling threshold in the renewal extension. [Optimal pooling threshold](../science/renewal-bank-search.md#threshold-for-arbitrary-partitions-under-the-same-clock)
 
 **Canonical sources.** [Search model](../science/model.md) · [Search algorithm](../science/upper-bound.md) · [Progress proof](../science/lower-bound.md) · [Layout and resource account](../science/layout-and-resources.md) · [Childs bridge](CHILDS_BRIDGE.md).
