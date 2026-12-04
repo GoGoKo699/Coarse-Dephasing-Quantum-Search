@@ -36,4 +36,4 @@ python3 verification/check_search.py
 
 ## Purpose and contact
 
-This repository records the research and supports self-directed learning. For discussion or collaboration, contact Ruge Lin at [gogoko699@gmail.com](mailto:gogoko699@gmail.com).
+This repository serves as a record of the work and a guide for the author’s self-directed learning. For discussion or potential collaboration, please contact Ruge Lin at [gogoko699@gmail.com](mailto:gogoko699@gmail.com).

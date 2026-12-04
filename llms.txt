@@ -1,0 +1,17 @@
+# Coarse Dephasing Quantum Search
+
+> Optimal bounded-error bit-oracle search when independent post-query measurements distinguish known banks of addresses and preserve coherence inside each bank.
+
+## Scientific account
+
+- [Model and theorem](science/model.md): promise, interface, records, and optimal query order.
+- [Search construction](science/upper-bound.md): pool short trials, use coherent trials within large banks, and verify every candidate.
+- [Adaptive lower bound](science/lower-bound.md): damp hidden histories, bound one-call progress, and sum over possible marks.
+- [Layout and resources](science/layout-and-resources.md): matched fidelity, classical comparison, and known-gate overhead.
+- [Related work](references/RELATED_WORK.md): prior models, shared tools, and the distinguishing theorem.
+
+## Learning and verification
+
+- [Childs bridge](learning/CHILDS_BRIDGE.md): the source sections used in the project.
+- [Milestones](learning/MILESTONES.md): 30 steps through the scientific argument.
+- [Verification guide](verification/README.md): finite checks and reproduction.

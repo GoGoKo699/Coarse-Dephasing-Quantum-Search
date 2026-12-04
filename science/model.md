@@ -18,7 +18,7 @@ The richest interface reports whether a measurement occurred and, on a measureme
 
 ## Theorem
 
-For every fixed worst-case error $`0<\epsilon<1/2`$, the minimum worst-case number of charged calls is
+For every fixed worst-case error $`0\lt\epsilon\lt1/2`$, the minimum worst-case number of charged calls is
 
 ```math
 Q_\epsilon(N,p,B)=\Theta_\epsilon\left(\sqrt N+
