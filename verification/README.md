@@ -11,3 +11,5 @@ python3 verification/check_search.py
 - **Fidelity.** Exact rational arithmetic checks equality of the address-channel entanglement fidelity across the two bank layouts for even family parameters from 2 through 1,024. The same check evaluates the predicted query scale for both layouts.
 
 See the [science guide](../science/README.md) for the proofs of the query law and the fidelity separation. The finite checks exercise the channel and calculations used in those proofs.
+
+For the joint renewal theorem, the companion verifier checks weighted recorded-channel progress, the stationary inverse-hazard moment and the partition threshold on finite instances. [Renewal proof](../science/renewal-bank-search.md) · [Companion verifier](https://github.com/GoGoKo699/Quantum-Search-Noise-Clocks/blob/main/verification/check_renewal_bank_search.py)

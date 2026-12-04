@@ -2,13 +2,17 @@
 
 **How much does quantum search slow down when the oracle leaks only part of the address?** The sizes of the address banks determine the optimal query cost. Two layouts can have the same measurement rate and average gate fidelity and still produce different search exponents.
 
-There are $`N`$ addresses and at most one mark. The bit oracle acts first. With probability $`p`$ on each call, the oracle then measures which bank holds the queried address. Addresses in the same bank keep their relative coherence. If the known bank sizes are $`d_b`$, the optimal bounded-error number of oracle calls is
+There are $`N`$ addresses and at most one mark. The bit oracle acts first. With independent probability $`p`$ on each call, the oracle then measures which bank holds the queried address. Addresses in the same bank keep their relative coherence. If the known bank sizes are $`d_b`$, the optimal bounded-error number of oracle calls is
 
 ```math
 \Theta\left(\sqrt N+\sum_b\min\{p\,d_b,\sqrt{d_b}\}\right).
 ```
 
 The [algorithm](science/upper-bound.md) works with the measurement records hidden. The [lower bound](science/lower-bound.md) allows the full classical record and arbitrary coherent memory. The [matched layouts](science/layout-and-resources.md) require $`\Theta(N^{3/4})`$ and $`\Theta(\sqrt N)`$ calls at the same positive noise rate and the same address-channel average gate fidelity.
+
+## Stationary renewal measurements
+
+With a stationary alternating clock and revealed initial age, the optimal query count is $`\Theta(N^{27/40})`$ for the heterogeneous partition in the joint study. The strategy parks its coherent state at high-risk ages, and the matching adaptive lower bound allows the controller to use every bank outcome. For this clock, a partition-dependent threshold gives a matching strategy for arbitrary known bank sizes. [Joint proof](science/renewal-bank-search.md) · [Quantum-Search-Noise-Clocks](https://github.com/GoGoKo699/Quantum-Search-Noise-Clocks/blob/main/science/renewal-bank-search.md)
 
 ## Run the search
 
@@ -33,6 +37,8 @@ Read the [verification guide](verification/README.md) and run:
 ```bash
 python3 verification/check_search.py
 ```
+
+The joint renewal theorem has a separate verifier for recorded-channel drift, the stationary inverse-hazard moment, and the optimal partition threshold. [Renewal verifier](https://github.com/GoGoKo699/Quantum-Search-Noise-Clocks/blob/main/verification/check_renewal_bank_search.py)
 
 ## Purpose and contact
 

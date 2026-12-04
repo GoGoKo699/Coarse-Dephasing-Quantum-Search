@@ -47,3 +47,9 @@ The noisy proof follows the same two-input comparison, retaining a mathematical 
 Choose the damping strength separately for each bank of size $`d_b`$. The associated contribution is $`\min\{p d_b,\sqrt{d_b}\}`$. Summing these terms against a shared per-call progress bound explains why an optimal strategy is sensitive to the full size profile. The [lower-bound derivation](../science/lower-bound.md) supplies the equations and shows how the conclusion holds even when every bank outcome is available to the algorithm.
 
 The [layout examples](../science/layout-and-resources.md) connect this profile to the equal-fidelity separation and distinguish oracle-call accounting from the cost of implementing known controls for a supplied partition.
+
+## Carry the argument to a renewal clock
+
+Keep the Grover iterate from Childs §19.1 and store its address in protected memory between active calls. At a known even age where the event hazard is sufficiently low, a charged XOR call advances the coherent search state. At other ages a charged basis-address call advances the clock while the stored state stays in memory. Inside one bank, every age is suitable because the bank measurement preserves the state.
+
+For the adversary argument from Childs §23, first condition on the exogenous age and event flags. Keep separate copies of the bank outcomes, which may depend on the marked input. The one-step measurement probability becomes the current age's hazard, while damping still acts on the record of the bank containing the hypothetical mark. Averaging the resulting progress inequality over stationary ages gives the matching bound. [Renewal bank proof](../science/renewal-bank-search.md) · [Quantum-Search-Noise-Clocks](https://github.com/GoGoKo699/Quantum-Search-Noise-Clocks/blob/main/science/renewal-bank-search.md)
