@@ -18,7 +18,7 @@ Let $`Q_i`$ project onto address $`i`$ and target state $`|-\rangle`$, leaving t
 
 ```math
 \|E\|^2-H_i
-  = -4\|Q_i A\|^2-4\operatorname{Re}\langle Q_i A,Q_i E\rangle
+  = -4\|Q_i A\|^2-4\mathrm{Re}\langle Q_i A,Q_i E\rangle
   \le 4\|Q_i A\|\|P_b E\|.
 ```
 

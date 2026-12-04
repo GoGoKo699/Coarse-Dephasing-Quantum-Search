@@ -8,16 +8,16 @@ The educational anchor is Andrew M. Childs's *Lecture Notes on Quantum Algorithm
 
 | Childs | How it enters the project |
 |---|---|
-| [`19.1, p. 87](https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=95) | Grover's algorithm starts with a uniform state and alternates a marked-set reflection with a uniform-state reflection. This supplies the clean dynamics inside a bank and during an event-free run. |
-| [`21.1, p. 97](https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=105) | The query model charges calls to an input oracle. Known state preparations and reflections have their own implementation costs. |
-| [`21.2, p. 98](https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=106) | Reversible bit access supports both phase kickback on a search step and a direct membership test on a measured candidate. |
-| [`23.1, pp. 109–110](https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=117) and [`23.3, pp. 113–114](https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=121) | Per-call progress compares algorithms at different inputs. The clean example already isolates the same zero-or-one-mark promise. |
+| [Section 19.1, p. 87](https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=95) | Grover's algorithm starts with a uniform state and alternates a marked-set reflection with a uniform-state reflection. This supplies the clean dynamics inside a bank and during an event-free run. |
+| [Section 21.1, p. 97](https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=105) | The query model charges calls to an input oracle. Known state preparations and reflections have their own implementation costs. |
+| [Section 21.2, p. 98](https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=106) | Reversible bit access supports both phase kickback on a search step and a direct membership test on a measured candidate. |
+| [Section 23.1, pp. 109–110](https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=117) and [Section 23.3, pp. 113–114](https://www.cs.umd.edu/~amchilds/qa/qa.pdf#page=121) | Per-call progress compares algorithms at different inputs. The clean example already isolates the same zero-or-one-mark promise. |
 
 Childs supplies the clean foundations. The [bank measurement model](../science/model.md), [pooled search](../science/upper-bound.md), and [weighted lower bound](../science/lower-bound.md) are developed here.
 
 ## Translate the oracle and the reflections
 
-Let $`i`$ denote an address and $`z`$ the bit-oracle response. The reversible call sends $`|i,z\rangle`$ to $`|i,z\oplus f(i)\rangle`$. Preparing the response in $`|-\rangle=(|0\rangle-|1\rangle)/\sqrt{2}`$ gives the address phase $`(-1)^{f(i)}`$. This phase operator is the negative of the marked-set reflection as Childs writes it in `19.1. The global sign leaves the measured search probabilities unchanged. In a full bit-oracle proof, the single-mark reflection is $`I-2Q_x`$, where $`Q_x`$ projects onto address $`x`$ and response $`|-\rangle`$ together.
+Let $`i`$ denote an address and $`z`$ the bit-oracle response. The reversible call sends $`|i,z\rangle`$ to $`|i,z\oplus f(i)\rangle`$. Preparing the response in $`|-\rangle=(|0\rangle-|1\rangle)/\sqrt{2}`$ gives the address phase $`(-1)^{f(i)}`$. This phase operator is the negative of the marked-set reflection as Childs writes it in Section 19.1. The global sign leaves the measured search probabilities unchanged. In a full bit-oracle proof, the single-mark reflection is $`I-2Q_x`$, where $`Q_x`$ projects onto address $`x`$ and response $`|-\rangle`$ together.
 
 A candidate test sends a definite address through the same oracle, with the response initialized in $`|0\rangle`$. The response then holds the exact bit $`f(i)`$. Bank dephasing acts on the address alone, so a verification call costs one query and succeeds with certainty on the correct candidate.
 
