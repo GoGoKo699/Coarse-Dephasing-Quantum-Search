@@ -1,0 +1,25 @@
+# Related work
+
+[Repository](../README.md) · [Science guide](../science/README.md) · [Oracle model](../science/model.md) · [Bibliography](references.bib)
+
+## Partial address dephasing
+
+Reitzner and Hillery's coupled-noise model uses two computational-basis sectors. Their Eq. (9) implements the same two-bank channel after discarding the measurement record. It leaves each diagonal sector block intact and multiplies off-diagonal blocks by $`1-p`$. Their analysis concerns the behavior of standard Grover evolution on a state subject to localized noise, including the effects of sector size and mark location. Here the bank sizes are known and unrestricted, the lower bound covers any adaptive algorithm and grants the complete record, and the matching construction chooses which sectors to search jointly. For two banks, the resource theorem gives order $`\sqrt N`$ for every $`p`$, achievable by two separate within-bank searches. [Daniel Reitzner and Mark Hillery, *Grover search under localized dephasing*, Phys. Rev. A **99**, 012339 (2019), Sec. II.1 and Eqs. (9)–(11)](https://arxiv.org/abs/1712.06558).
+
+Rosmanis proves the search lower bound for independent full query-index dephasing with noise flags and gives verified short Grover runs that match it. The singleton-bank case has the same $`\Theta(\sqrt N+pN)`$ law, and the pooled part of the present algorithm uses the short-run idea. Bank dephasing preserves the query-index coherences inside each sector. The lower bound here uses a bank-specific damping weight to account for that surviving coherence. [Ansis Rosmanis, *Quantum Search with Noisy Oracle*, Theorem 1 and Sec. 5](https://arxiv.org/html/2309.14944v1).
+
+Rosmanis also considers independent single-qubit depolarization before and after a query. Replacing even one known index qubit by a maximally mixed state can change the queried address. Under bank pinching each address basis state is preserved, so a prescribed basis query still verifies a candidate exactly. The addendum separates its two-sided lower bound from one-sided procedures in Appendix B. [Ansis Rosmanis, *Addendum to “Quantum Search with Noisy Oracle”*, Sec. 1 and Appendix B](https://arxiv.org/html/2405.11973v1).
+
+## Query restrictions and timing
+
+Agarwal, Rao and Song derive lower bounds for Boolean functions under full address dephasing, including independent events and general event schedules. Their fractional-block-sensitivity method reproduces the full-index search scaling. The blocks in fractional block sensitivity are sets of predicate bits that may be flipped. Here the banks designate subspaces of the physical address register preserved by the noise. The present result holds for search, independent event times, and arbitrary known bank sizes. [Mehil Agarwal, Shravas Rao, and Fang Song, *Noisy Quantum Query Complexity via Fractional Block Sensitivity*, Theorem 1.3 and Secs. 5–6](https://arxiv.org/html/2610.00506v2).
+
+Ambainis, Gilyén and Kokainis characterize search when each quantum subroutine has at most $`q`$ queries and all its qubits are measured and discarded before the next subroutine. That resource model imposes a uniform coherence limit on each subroutine. Under bank dephasing, quantum memory may persist throughout the algorithm and oracle calls within one chosen bank can remain coherent for the entire search there. [Andris Ambainis, András Gilyén, and Martins Kokainis, *Tight bounds for hybrid quantum-classical query algorithms*](https://arxiv.org/abs/2610.06803).
+
+In Quantum Search Noise Clocks, a stationary renewal clock governs complete address dephasing and only the event flag is available after each call. Its different search laws arise from the temporal arrangement of the available intervals. The banks in its critical construction store partial computations for different clock windows. In this project, a bank is a subspace of one physical query register, and the bank-size distribution controls the complexity under independent query events. The singleton case under a geometric gap law is a common specialization. [Quantum Search Noise Clocks, pinned model and resource statement](https://github.com/GoGoKo699/Quantum-Search-Noise-Clocks/blob/8b5abd1e73de8950a31db4d2bd7b142ae89b0911/science/model.md).
+
+## Standard components
+
+The noiseless Grover rotation is used inside banks and on noise-free pooled trials. The usual search hybrid contributes the $`\sqrt N`$ part of the lower bound. For the clean search algorithm and tight lower bound, see [Lov K. Grover, *A fast quantum mechanical algorithm for database search*](https://arxiv.org/abs/quant-ph/9605043) and [Christof Zalka, *Grover's quantum searching algorithm is optimal*](https://doi.org/10.1103/PhysRevA.60.2746).
+
+The conversion from entanglement fidelity to average gate fidelity is standard. Its use here produces an example where two layouts have equal values of both fidelities and unequal optimal search exponents. [Michael A. Nielsen, *A simple formula for the average gate fidelity of a quantum dynamical operation*](https://arxiv.org/abs/quant-ph/0205035).
