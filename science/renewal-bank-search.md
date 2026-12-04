@@ -46,7 +46,7 @@ Let $`H_i=\|v_0-v_i\|^2`$. The marked XOR is $`U_i=I-2Q_i`$, where $`Q_i`$ proje
 ```math
 \begin{aligned}
 \|E_i\|^2-H_i
-&=-4a_i^2-4\operatorname{Re}\langle Q_i v_0,Q_i E_i\rangle\\
+&=-4a_i^2-4\mathrm{Re}\langle Q_i v_0,Q_i E_i\rangle\\
 &\le4a_i e_i.
 \end{aligned}
 ```
