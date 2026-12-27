@@ -1,5 +1,7 @@
 # Oracle model and optimal query count
 
+This page treats one fixed partition. [Independent cuts of an address tree](hierarchical-search.md) allow different resolutions on successive calls. [Renewal bank measurements](renewal-bank-search.md) keep the partition fixed and change the event clock.
+
 The input is a bit string $`x\in\{0,1\}^N`$ of Hamming weight at most one. The output is the unique marked address, or `none` for the all-zero string. A given partition $`B_1,\ldots,B_K`$ of the $`N`$ active basis addresses has nonempty sizes $`d_b=|B_b|`$. The partition and probability $`p\in[0,1]`$ are known.
 
 One call first applies the XOR oracle

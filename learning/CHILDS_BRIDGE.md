@@ -48,6 +48,27 @@ Choose the damping strength separately for each bank of size $`d_b`$. The associ
 
 The [layout examples](../science/layout-and-resources.md) connect this profile to the equal-fidelity separation and distinguish oracle-call accounting from the cost of implementing known controls for a supplied partition.
 
+## When the measured block moves
+
+Write a four-bit address as a high bit and three lower bits. The high bit identifies a half of eight addresses. A measurement leaves one half intact and splits the other into two cells of four according to the second bit. The sizes are always 8, 4 and 4.
+
+If the measurement always splits the left half, each left address can use a protected set of four, and each right address a protected set of eight. The [tree theorem](../science/hierarchical-search.md) assigns costs $`1/2`$ and $`1/\sqrt8`$ per address respectively. Their sum is $`4+\sqrt8`$.
+
+Now flip a fresh fair coin on each call to choose which half to split. For an address in either half, the choices are
+
+| Search region | Split probability | Inverse square root of size | Larger term |
+| --- | --- | --- | --- |
+| All 16 addresses | 1 | 1/4 | 1 |
+| Its half of eight | 1/2 | $`1/\sqrt8`$ | 1/2 |
+| Its cell of four | 0 | 1/2 | 1/2 |
+| Just that address | 0 | 1 | 1 |
+
+The best value is $`1/2`$ everywhere. The sum is eight. These sums predict the query scale up to constant factors. In the moving case there is also a concrete exact schedule. Search the four protected cells in order, with one Grover iteration and one verification in each. Childs §19.1 gives the two reflections and the earlier four-address calculation gives unit success in a cell containing the mark. On the empty input all four checks fail, at a total cost of eight calls.
+
+A two-address experiment sees the change directly. Choose two addresses in different cells of the right half. With the bit response in the plus state, the XOR is inert. Interference of the two addresses gives the antisymmetric outcome with probability zero under the fixed left split and $`1/4`$ under the moving split. This costs one call per trial. [Calibration](../science/calibration.md#calibration-with-two-addresses) relates the full set of these measurements to the cost law.
+
+To see how the adversary comparison changes, take a hypothetical mark in that right half under the moving split. Its finest outcome, a four-address cell, appears with probability $`1/2`$, exactly its cost per address. The proof attenuates only histories reporting this cell. That keeps the charge to unrelated addresses small. For larger trees the [converse](../science/hierarchical-search.md#adaptive-converse) allocates the required probability mass from fine to coarse outcomes and allows a partial attenuation on the last one. The [schedule](../science/hierarchical-search.md#search-schedule) groups similar costs without paying for each tree level separately.
+
 ## Carry the argument to a renewal clock
 
 Keep the Grover iterate from Childs §19.1 and store its address in protected memory between active calls. At a known even age where the event hazard is sufficiently low, a charged XOR call advances the coherent search state. At other ages a charged basis-address call advances the clock while the stored state stays in memory. Inside one bank, every age is suitable because the bank measurement preserves the state.

@@ -1,6 +1,6 @@
 # Project understanding map
 
-The map has **12 background and preliminaries milestones** and **18 narrative and innovation milestones**. The background builds the reversible query, clean Grover iteration, verification, and bank measurement as a single operational model. The narrative follows the construction and weighted converse before using the matched cost to interpret bank layouts and circuit resources.
+The map has **12 background and preliminaries milestones** and **18 narrative and innovation milestones**. The background builds the reversible query, clean Grover iteration, verification, and bank measurement as a single operational model. The narrative follows the construction and weighted converse for fixed banks, then shows how to choose search regions, bound adaptive strategies and calibrate an instrument with changing measurement resolution.
 
 The [Childs bridge](CHILDS_BRIDGE.md) gives the relevant sections of Andrew M. Childs's *Lecture Notes on Quantum Algorithms* and a worked bank example. The scientific pages supply the project's exact model, proofs, and scope.
 
@@ -11,7 +11,7 @@ The [Childs bridge](CHILDS_BRIDGE.md) gives the relevant sections of Andrew M. C
 | [M10](#m10-bank-projectors)–[M12](#m12-recorded-noise-and-the-full-search-model) | Coherent banks, pinching, and classical records |
 | [M13](#m13-the-event-free-part-of-a-pooled-run)–[M17](#m17-the-complete-search-schedule) | Short pooled runs and the separate-bank schedule |
 | [M18](#m18-the-null-reference-with-hidden-copies)–[M24](#m24-the-clean-square-root-floor) | Purified and weighted progress under adaptive access |
-| [M25](#m25-matching-bounds-for-an-arbitrary-partition)–[M30](#m30-the-complete-scientific-argument) | Matching bounds, calibration, and circuit scope |
+| [M25](#m25-matching-bounds-for-an-arbitrary-partition)–[M30](#m30-the-complete-scientific-argument) | Fixed banks, tree cuts, matched cell sizes, calibration and circuit scope |
 
 ## Phase I Background and preliminaries
 
@@ -155,7 +155,7 @@ The [Childs bridge](CHILDS_BRIDGE.md) gives the relevant sections of Andrew M. C
 
 **Prerequisites.** [M01](#m01-the-search-promise), [M02](#m02-charged-queries-and-free-control), [M07](#m07-verification-and-the-absence-output), [M09](#m09-address-weights-in-the-clean-comparison), [M11](#m11-bank-dephasing-as-a-channel).
 
-**Conceptual connection.** The output-record convention connects a construction that uses no records to a converse that admits the full classical record. In the renewal extension, initial age and event flags form an exogenous record, and bank outcomes form a separate input-dependent record.
+**Conceptual connection.** For an independent tree cut the record can include the partition and the occupied cell. The output-record convention connects a construction that uses no records to a converse that admits the full classical record. In the renewal extension, initial age and event flags form an exogenous record, and bank outcomes form a separate input-dependent record.
 
 **Canonical sources.** [Search model](../science/model.md) · [Progress proof](../science/lower-bound.md).
 
@@ -321,58 +321,58 @@ The [Childs bridge](CHILDS_BRIDGE.md) gives the relevant sections of Andrew M. C
 
 **Central question.** How does the law behave for a single bank, singleton banks, or equal banks?
 
-**Understanding target.** Evaluate the formula for one bank and for full address dephasing. For equal banks, identify the regime change as a function of bank size and measurement rate.
+**Understanding target.** Evaluate the formula for one bank and for full address dephasing. Then express fixed banks as a random choice of the root cut or the bank cut. For a node $`B`$ identify its split probability and minimize the larger of that probability and $`1/\sqrt{|B|}`$ along a leaf's path.
 
 **Prerequisites.** [M08](#m08-the-classical-benchmark), [M16](#m16-the-threshold-for-pooling), [M25](#m25-matching-bounds-for-an-arbitrary-partition).
 
-**Conceptual connection.** These limits link clean Grover search and the familiar full-index noisy setting through one partition-sensitive result.
+**Conceptual connection.** The cost of a leaf in a fixed layout becomes a choice between the whole address space and a protected bank. [Moving measurement example](CHILDS_BRIDGE.md#when-the-measured-block-moves)
 
-**Canonical sources.** [Search model](../science/model.md) · [Layout and resource account](../science/layout-and-resources.md).
+**Canonical sources.** [Search model](../science/model.md) · [Tree law](../science/hierarchical-search.md#model-and-cost-law) · [Layout and resource account](../science/layout-and-resources.md).
 
 ### M27 Fidelity of the address channel
 
 **Central question.** What property of the bank layout does an averaged calibration record?
 
-**Understanding target.** Express entanglement fidelity using the squared bank ranks. Relate it to average gate fidelity of the address channel with the record discarded.
+**Understanding target.** Express entanglement fidelity using the squared bank ranks. Relate it to average gate fidelity of the address channel with the record discarded. Recover the probability of separating a pair of addresses by preparing the response in the plus state and measuring interference.
 
 **Prerequisites.** [M10](#m10-bank-projectors), [M11](#m11-bank-dephasing-as-a-channel).
 
-**Conceptual connection.** The second moment of bank sizes throws away information that the query bound's different nonlinear function can retain.
+**Conceptual connection.** The second moment loses the identities of coherent pairs. Sorting the measured deficits in a row recovers the corresponding leaf cost for a tree.
 
-**Canonical sources.** [Layout and resource account](../science/layout-and-resources.md).
+**Canonical sources.** [Layout and resource account](../science/layout-and-resources.md) · [Two-address calibration](../science/calibration.md#calibration-with-two-addresses).
 
 ### M28 Equal fidelity and different search exponents
 
 **Central question.** How can two calibrated layouts have sharply different costs?
 
-**Understanding target.** Check the equal total size, number of banks, and squared-rank sum of the matched family. Use the query theorem to compare its two asymptotic exponents at fixed positive measurement rate.
+**Understanding target.** Check the squared-rank sum for the two fixed layouts. Then keep the entire cell-size list fixed while the selected block moves in the prefix tree. Evaluate the two sums of leaf costs and derive the $`N^{1/4}`$ upper bound on how fast their ratio can grow.
 
 **Prerequisites.** [M25](#m25-matching-bounds-for-an-arbitrary-partition), [M26](#m26-reading-the-limiting-cases), [M27](#m27-fidelity-of-the-address-channel).
 
-**Conceptual connection.** This example isolates a limitation of averaged fidelity as a summary of usable query coherence.
+**Conceptual connection.** The proof uses the probability mass of the finest outcomes. Deficits for a random balanced split show exactly where the size argument needs the common tree.
 
-**Canonical sources.** [Layout and resource account](../science/layout-and-resources.md).
+**Canonical sources.** [Layout and resource account](../science/layout-and-resources.md) · [Maximal separation](../science/calibration.md) · [Crossing partitions](../science/calibration.md#where-the-tree-matters).
 
 ### M29 Circuit overhead and access assumptions
 
 **Central question.** What hardware resources sit outside the query count?
 
-**Understanding target.** Describe a circuit for the known preparation and diffusion in a structured partition. For arbitrary layouts identify which membership, indexing, and preparation operations depend on the supplied representation.
+**Understanding target.** Describe a circuit for the known preparation and diffusion in a structured partition. For a tree, group addresses of comparable cost inside a node that rarely splits. Sum the overhead for small groups across scales. Identify the state preparations and layout data required outside the oracle.
 
 **Prerequisites.** [M02](#m02-charged-queries-and-free-control), [M05](#m05-uniform-state-and-diffusion), [M17](#m17-the-complete-search-schedule), [M25](#m25-matching-bounds-for-an-arbitrary-partition).
 
 **Conceptual connection.** An oracle-query advantage becomes a runtime comparison only after the known controls, oracle interface, and baseline costs are matched.
 
-**Canonical sources.** [Search algorithm](../science/upper-bound.md) · [Layout and resource account](../science/layout-and-resources.md).
+**Canonical sources.** [Search algorithm](../science/upper-bound.md) · [Tree schedule](../science/hierarchical-search.md#search-schedule) · [Layout and resource account](../science/layout-and-resources.md).
 
 ### M30 The complete scientific argument
 
 **Central question.** Which features of the interface determine the search budget?
 
-**Understanding target.** Connect the bank pinching channel, mixed search schedule, weighted converse, and calibration example. State the available records and all charged calls along with the theorem.
+**Understanding target.** Allocate attenuation to the finest outcomes until their total mass reaches $`t_i`$. Show that all leaves sharing an attenuated cell have equal cost. Use the response signs to bound weighted progress by five per call, then match the tree schedule. State which records arrive and when.
 
 **Prerequisites.** [M12](#m12-recorded-noise-and-the-full-search-model), [M17](#m17-the-complete-search-schedule), [M25](#m25-matching-bounds-for-an-arbitrary-partition), [M26](#m26-reading-the-limiting-cases), [M28](#m28-equal-fidelity-and-different-search-exponents), [M29](#m29-circuit-overhead-and-access-assumptions).
 
 **Conceptual connection.** The partition identifies which coherence survives, the rate identifies how long to rely on coherence between banks, and the lower bound certifies the combined cost. Reconstruct how the stationary clock and bank sizes set the pooling threshold in the renewal extension. [Optimal pooling threshold](../science/renewal-bank-search.md#threshold-for-arbitrary-partitions-under-the-same-clock)
 
-**Canonical sources.** [Search model](../science/model.md) · [Search algorithm](../science/upper-bound.md) · [Progress proof](../science/lower-bound.md) · [Layout and resource account](../science/layout-and-resources.md) · [Childs bridge](CHILDS_BRIDGE.md).
+**Canonical sources.** [Search model](../science/model.md) · [Search algorithm](../science/upper-bound.md) · [Progress proof](../science/lower-bound.md) · [Layout and resource account](../science/layout-and-resources.md) · [Tree converse](../science/hierarchical-search.md#adaptive-converse) · [Childs bridge](CHILDS_BRIDGE.md).

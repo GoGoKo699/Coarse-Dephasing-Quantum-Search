@@ -1,5 +1,13 @@
 # Science guide
 
+## Changing resolution
+
+[Search with changing measurement resolution](hierarchical-search.md) defines independent cuts of an address tree. It proves the query law by grouping addresses at different scales and bounding the progress of an arbitrary adaptive strategy.
+
+[What can a calibration predict?](calibration.md) gives the largest possible cost gap at identical cell sizes, a two-address experiment and two failures with crossing partitions. The [finite checks](../verification/README.md) compare the theorem with explicit measurements.
+
+## Fixed banks
+
 [Oracle model and theorem](model.md) defines the bit oracle, the measured address partition, and the regime of the optimal query law.
 
 [Search algorithm](upper-bound.md) gives a fixed-budget circuit schedule based on two kinds of Grover trials and exact bit verification. [Adaptive lower bound](lower-bound.md) proves the matching order for controllers that can use every post-query noise record and keep arbitrary coherent memory.
