@@ -10,6 +10,12 @@ Rosmanis proves the search lower bound for independent full query-index dephasin
 
 Rosmanis also considers independent single-qubit depolarization before and after a query. Replacing even one known index qubit by a maximally mixed state can change the queried address. Under bank pinching each address basis state is preserved, so a prescribed basis query still verifies a candidate exactly. The addendum separates its two-sided lower bound from one-sided procedures in Appendix B. [Ansis Rosmanis, *Addendum to “Quantum Search with Noisy Oracle”*, Sec. 1 and Appendix B](https://arxiv.org/html/2405.11973v1).
 
+## What varying the resolution changes
+
+The [tree model](../science/hierarchical-search.md) draws a fresh partition on each call. Its cells must belong to a common hierarchy, but an event can resolve an entire subtree and leave the others intact. The [fixed-bank algorithm](../science/upper-bound.md) supplies the verified trial, and the [fixed-bank converse](../science/lower-bound.md) supplies the attenuation of inaccessible histories. The new steps are to combine overlapping search regions without paying for the tree depth and to distribute attenuation over the finest outcomes for each mark. The result allows a [sharp separation](../science/calibration.md) even with every cell size matched, extending the comparison at equal gate fidelity.
+
+For [pairwise calibration](../science/calibration.md#calibration-with-two-addresses), the confidence estimate uses Hoeffding's inequality for independent bounded observations and a union bound. The estimated quantity is the sum in the query law. The number of calibration calls need not be competitive with search. [Wassily Hoeffding, *Probability Inequalities for Sums of Bounded Random Variables* (1963)](https://doi.org/10.1080/01621459.1963.10500830).
+
 ## Query restrictions and timing
 
 Agarwal, Rao and Song derive lower bounds for Boolean functions under full address dephasing, including independent events and general event schedules. Their fractional-block-sensitivity method reproduces the full-index search scaling. The blocks in fractional block sensitivity are sets of predicate bits that may be flipped. Here the banks designate subspaces of the physical address register preserved by the noise. The present result holds for search, independent event times, and arbitrary known bank sizes. [Mehil Agarwal, Shravas Rao, and Fang Song, *Noisy Quantum Query Complexity via Fractional Block Sensitivity*, Theorem 1.3 and Secs. 5–6](https://arxiv.org/html/2610.00506v2).

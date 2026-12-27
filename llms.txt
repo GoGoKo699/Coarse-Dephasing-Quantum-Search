@@ -1,8 +1,12 @@
 # Coarse Dephasing Quantum Search
 
-> Optimal bounded-error bit-oracle search when independent post-query measurements distinguish known banks of addresses and preserve coherence inside each bank.
+> Optimal bounded-error search with a supplied XOR oracle and post-query address measurements. Independent cuts of a known tree, a fixed bank layout and a stationary renewal clock have distinct cost laws.
 
 ## Scientific account
+
+- [Changing resolution](science/hierarchical-search.md) gives the query law for arbitrary independent cuts of a common tree. The algorithm ignores all records and the lower bound permits full classical records after each call.
+- [Calibrating the cost](science/calibration.md) proves the sharp N^(1/4) gap at identical cell sizes and gives a pairwise interference test. Crossing partitions can invalidate the per-address size rule.
+- [Stationary renewal clock](science/renewal-bank-search.md) gives the age-dependent schedule for fixed banks and a specific alternating hazard.
 
 - [Model and theorem](science/model.md): promise, interface, records, and optimal query order.
 - [Search construction](science/upper-bound.md): pool short trials, use coherent trials within large banks, and verify every candidate.
