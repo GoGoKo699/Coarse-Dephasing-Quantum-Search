@@ -56,6 +56,12 @@ python3 verification/check_hierarchy.py
 
 The joint renewal theorem has a separate verifier for recorded-channel drift, the stationary inverse-hazard moment, and the optimal partition threshold. [Renewal verifier](https://github.com/GoGoKo699/Quantum-Search-Noise-Clocks/blob/main/verification/check_renewal_bank_search.py)
 
+## A filter beats independent Grover restarts
+
+When the mark moves but typically survives many bank trials, a weak test of the uniform direction gives coefficient at least 1.47530, above the fixed-restart value 1.44922. The optimal coefficient is open.
+
+[Derivation](science/filtered-search.md) · [Moving-Target-Quantum-Search](https://github.com/GoGoKo699/Moving-Target-Quantum-Search)
+
 ## Purpose and contact
 
 This repository serves as a record of the work and a guide for the author’s self-directed learning. For discussion or potential collaboration, please contact Ruge Lin at [gogoko699@gmail.com](mailto:gogoko699@gmail.com).

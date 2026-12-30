@@ -367,6 +367,8 @@ The [Childs bridge](CHILDS_BRIDGE.md) gives the relevant sections of Andrew M. C
 
 ### M30 The complete scientific argument
 
+**Application.** Write the attenuated Grover vector before normalization. Compute the expected empty-bank cost including the last verification query. [Check the argument](../science/filtered-search.md).
+
 **Central question.** Which features of the interface determine the search budget?
 
 **Understanding target.** Allocate attenuation to the finest outcomes until their total mass reaches $`t_i`$. Show that all leaves sharing an attenuated cell have equal cost. Use the response signs to bound weighted progress by five per call, then match the tree schedule. State which records arrive and when.
